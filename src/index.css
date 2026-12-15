@@ -3,7 +3,7 @@
   --bg-2: #1a1816;
   --ink: #f3efe9;
   --ink-soft: #a9a29a;
-  --accent: #ff6a2b;
+  --accent: #ffa25a;
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
 }
@@ -29,4 +29,219 @@ body {
   inset: 0;
   width: 100vw !important;
   height: 100vh !important;
+}
+
+/* Capas: texto gigante (0) · lienzo 3D (1) · contenido (2) */
+.backdrop {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100vh;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(6rem, 26vw, 26rem);
+  letter-spacing: -0.06em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(243 239 233 / 0.12);
+  user-select: none;
+  pointer-events: none;
+}
+
+.stage {
+  z-index: 1;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+  /* El lienzo recibe el arrastre; solo los textos y botones capturan el puntero */
+  pointer-events: none;
+}
+
+main a,
+main .feature,
+main .finale,
+main .hero__lead {
+  pointer-events: auto;
+}
+
+/* Navegación */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 6vw;
+}
+
+.nav__brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.nav__cta {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid rgb(243 239 233 / 0.25);
+  border-radius: 999px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.nav__cta:hover {
+  background: rgb(243 239 233 / 0.08);
+  border-color: rgb(243 239 233 / 0.5);
+}
+
+/* Secciones */
+.panel {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 6rem 6vw;
+}
+
+.panel--left .feature {
+  grid-column: 1;
+}
+
+.panel--right .feature {
+  grid-column: 2;
+}
+
+/* Hero */
+.panel--hero {
+  grid-template-columns: 1fr;
+  align-items: end;
+  padding-bottom: 3rem;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 2rem;
+}
+
+.hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.hero__lead {
+  max-width: 34ch;
+  margin: 1rem 0 0;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.hero__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: 0.5rem;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.scroll-hint {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+/* Características */
+.feature {
+  max-width: 30rem;
+  justify-self: center;
+}
+
+.feature__title,
+.finale__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.feature__body,
+.finale__body {
+  margin: 1.25rem 0 0;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.specs {
+  display: flex;
+  gap: 2.5rem;
+  margin: 2rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(243 239 233 / 0.12);
+}
+
+.spec {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.25rem;
+}
+
+.spec dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.spec dt {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+/* Cierre */
+.panel--finale {
+  grid-template-columns: 1fr;
+  align-items: end;
+  justify-items: center;
+  text-align: center;
+  padding-bottom: 5rem;
+}
+
+.finale {
+  max-width: 34rem;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.95rem 1.8rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #160b05;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
 }
