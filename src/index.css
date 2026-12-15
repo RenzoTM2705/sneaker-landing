@@ -130,11 +130,13 @@ body {
 }
 
 .stage {
+  /* Mismo marco que .bg (inset: 0): así el centro del lienzo y el del halo coinciden
+     aunque la barra del navegador móvil cambie el alto visible */
   position: fixed !important;
   inset: 0;
   z-index: 1;
-  width: 100vw !important;
-  height: 100vh !important;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .grain {
@@ -565,7 +567,7 @@ a:focus-visible {
 @media (max-width: 767px) {
   .halo,
   .halo-ring {
-    top: 34%;
+    top: 34%; /* = 50% − MOBILE_LIFT (ShoeRig.tsx) */
     translate: -50% -50%;
   }
 
@@ -588,7 +590,7 @@ a:focus-visible {
   .panel {
     grid-template-columns: 1fr;
     align-items: end;
-    padding: 5rem 1.25rem 2.5rem;
+    padding: 5rem 1.25rem 1.5rem;
   }
 
   .panel--left .feature,
@@ -598,7 +600,7 @@ a:focus-visible {
 
   .feature {
     justify-self: stretch;
-    padding: 1.25rem;
+    padding: 1rem 1.1rem 1.15rem;
     border: 2px solid var(--accent);
     border-radius: 1.25rem;
     background: rgb(18 8 38 / 0.82);
@@ -606,25 +608,40 @@ a:focus-visible {
   }
 
   .feature__title {
-    font-size: 2.3rem;
+    font-size: 2rem;
   }
 
   .feature__body,
   .finale__body {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    margin-top: 0.75rem;
+  }
+
+  /* Cifras siempre en una fila para que la tarjeta no crezca y tape la zapatilla */
+  .specs {
+    flex-wrap: nowrap;
+    gap: 0.75rem;
     margin-top: 1rem;
   }
 
-  .specs {
-    margin-top: 1.25rem;
+  .spec {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.5rem 0.8rem;
+    box-shadow: 4px 4px 0 var(--cream);
   }
 
-  .spec {
-    padding: 0.6rem 1rem;
+  .spec:nth-child(2) {
+    box-shadow: 4px 4px 0 var(--accent);
   }
 
   .spec dd {
-    font-size: 1.6rem;
+    font-size: 1.45rem;
+  }
+
+  .spec dt {
+    font-size: 0.72rem;
   }
 
   .panel--hero {
@@ -661,6 +678,24 @@ a:focus-visible {
 
   .panel--finale {
     padding-bottom: 3rem;
+  }
+}
+
+/* Móviles bajos: menos texto visible para dejar sitio a la zapatilla */
+@media (max-width: 767px) and (max-height: 720px) {
+  .feature__title {
+    font-size: 1.75rem;
+  }
+
+  .feature__body {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .halo {
+    width: 70vw;
   }
 }
 
