@@ -1,16 +1,17 @@
 import { Suspense, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
+import { Loader } from './components/Loader'
 import { Scene } from './components/Scene'
 import { features } from './content'
 import { poses, type Pose } from './scroll/keyframes'
 import { useScrollChoreography } from './scroll/useScrollChoreography'
+import { useReducedMotion } from './hooks/useReducedMotion'
 
 const POSES: Pose[] = [poses.hero, ...features.map((f) => f.pose), poses.finale]
-const reducedMotion = false
-
 export default function App() {
   const poseRef = useRef<Pose>({ ...poses.hero })
   const mainRef = useRef<HTMLElement>(null)
+  const reducedMotion = useReducedMotion()
 
   useScrollChoreography({ container: mainRef, poseRef, poses: POSES, reducedMotion })
 
@@ -25,6 +26,8 @@ export default function App() {
           <Scene poseRef={poseRef} reducedMotion={reducedMotion} />
         </Suspense>
       </Canvas>
+
+      <Loader />
 
       <header className="nav">
         <span className="nav__brand">Kíneta</span>
