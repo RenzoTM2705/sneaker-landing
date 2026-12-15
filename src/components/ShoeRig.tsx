@@ -9,6 +9,8 @@ type Props = {
 }
 
 const MOBILE_BREAKPOINT = 768
+/** Elevación fija en móvil (fracción del alto). Debe coincidir con `.halo { top: 34% }` del CSS: 50% − 16%. */
+const MOBILE_LIFT = 0.16
 
 /**
  * Aplica la pose actual (que GSAP interpola con el scroll) al grupo de la zapatilla.
@@ -26,9 +28,9 @@ export function ShoeRig({ poseRef, children }: Props) {
     if (!g || !p) return
 
     const mobile = size.width < MOBILE_BREAKPOINT
-    // En móvil la zapatilla no alterna: queda centrada arriba y el texto debajo.
+    // En móvil la zapatilla no alterna ni sube/baja: queda fija en el centro del halo y el texto debajo.
     const x = mobile ? 0 : p.x * viewport.width
-    const y = mobile ? p.y * viewport.height + viewport.height * 0.16 : p.y * viewport.height
+    const y = mobile ? MOBILE_LIFT * viewport.height : p.y * viewport.height
     const s = mobile ? Math.min(p.scale, 1.05) * Math.min(1, viewport.width / 3.2) : p.scale
 
     // Primer frame: colocar sin amortiguar para que no aparezca creciendo desde escala 1
