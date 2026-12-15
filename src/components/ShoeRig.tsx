@@ -16,6 +16,7 @@ const MOBILE_BREAKPOINT = 768
  */
 export function ShoeRig({ poseRef, children }: Props) {
   const group = useRef<Group>(null)
+  const placed = useRef(false)
   const viewport = useThree((s) => s.viewport)
   const size = useThree((s) => s.size)
 
@@ -28,7 +29,16 @@ export function ShoeRig({ poseRef, children }: Props) {
     // En móvil la zapatilla no alterna: queda centrada arriba y el texto debajo.
     const x = mobile ? 0 : p.x * viewport.width
     const y = mobile ? p.y * viewport.height + viewport.height * 0.16 : p.y * viewport.height
-    const s = mobile ? p.scale * Math.min(1, viewport.width / 2.6) : p.scale
+    const s = mobile ? Math.min(p.scale, 1.05) * Math.min(1, viewport.width / 3.2) : p.scale
+
+    // Primer frame: colocar sin amortiguar para que no aparezca creciendo desde escala 1
+    if (!placed.current) {
+      g.position.set(x, y, 0)
+      g.rotation.set(p.rx, p.ry, p.rz)
+      g.scale.setScalar(s)
+      placed.current = true
+      return
+    }
 
     const k = 6
     g.position.x = MathUtils.damp(g.position.x, x, k, delta)
